@@ -1,3 +1,5 @@
+-- Створіть таблиці для товарів, клієнтів, замовлень і позицій у замовленнях
+
 -- таблиця товарів
 CREATE TABLE products1 (
   id SERIAL PRIMARY KEY,
@@ -32,9 +34,7 @@ CREATE TABLE order_items1 (
   PRIMARY KEY (order_id, product_id)
 );
 
--- Додаємо товари
-INSERT INTO products1 (name, category, price) VALUES
-()
+-- Заповніть їх тестовими даними (мінімум 5 товарів, 3 клієнти, 3 замовлення)
 
 -- Додаємо товари
 INSERT INTO products1 (name, category, price) VALUES
@@ -63,23 +63,21 @@ VALUES
 (2, 3, 1), -- Iryna (2), T-shirt, 1
 (3, 5, 2); -- Iryna (3), Water, 2
 
+-- Реалізуйте CRUD‑операції для таблиці products.
+
+-- CREATE: додати новий товар
+INSERT INTO products (name, category, price) VALUES ('Keyboard', 'Electronics', 15.00);
+
+-- READ: вибрати всі товари
+SELECT * FROM products;
+
 -- UPDATE: змінити ціну товару
 UPDATE products1 SET price = 14.99 WHERE name = 'Keyboard';
 
 -- DELETE: видалити товар
 DELETE FROM products1 WHERE name = 'Keyboard';
 
-SELECT * FROM products1;
-
--- CRUD операції для таблиці products
--- CREATE: додати новий товар
-INSERT INTO products (name, category, price) VALUES ('USB-C Cable', 'Electronics', 12.99);
--- READ: вибрати всі товари
-SELECT * FROM products;
--- UPDATE: змінити ціну товару
-UPDATE products SET price = 11.99 WHERE name = 'USB-C Cable';
--- DELETE: видалити товар
-DELETE FROM products WHERE name = 'USB-C Cable';
+SELECT * FROM products1; -- вивід на екран
 
 --Побудуйте звіти:
 
@@ -90,7 +88,7 @@ LEFT JOIN orders1 o ON o.customer_id = c.id
 GROUP BY c.id, c.name
 ORDER BY orders_count DESC;
 
---   -- Cумарна вартість кожного замовлення
+-- Cумарна вартість кожного замовлення
 SELECT 
   o.id AS order_id, 
   SUM(oi.quantity * p.price) AS order_total
@@ -100,13 +98,14 @@ JOIN products1 p ON p.id = oi.product_id
 GROUP BY o.id
 ORDER BY order_total DESC;
 
---   - Топ‑3 найдорожчі товари.
+-- Топ‑3 найдорожчі товари.
 SELECT name, price
 FROM products1
 ORDER BY price DESC
 LIMIT 3;
 
 ---------------
+-- Питання не входить до README.md
 -- Топ‑3 найдорожчі товари по категоріям.
 SELECT category, name, price
 FROM (
@@ -121,7 +120,7 @@ ORDER BY category, price DESC;
 
 ----------------------
 
--- - Використайте транзакцію для створення замовлення з кількома товарами.
+-- Використайте транзакцію для створення замовлення з кількома товарами.
 BEGIN;
 INSERT INTO orders1 (customer_id) VALUES (2); -- Taras
 INSERT INTO order_items1 (order_id, product_id, quantity)
@@ -131,4 +130,4 @@ VALUES
 (4, 4, 1);
 COMMIT; -- після даного коду додаються замовлення та їх можно переглянути за SELECT * FROM order_items1;
 
--- - Створіть view, яке показує кількість замовлень і витрати клієнтів.
+-- Створіть view, яке показує кількість замовлень і витрати клієнтів.
